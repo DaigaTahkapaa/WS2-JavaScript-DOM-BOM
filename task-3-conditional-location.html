@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional location</title>
+</head>
+
+<body>
+    <h1>Conditional location</h1>
+    <p id="user-agent"></p>
+    <p id="seconds-left-to-redirect"></p>
+    <script>
+        document.getElementById("user-agent").innerHTML = `The user agent is ${navigator.userAgent}`;
+
+        let secondsLeft = 10;
+        const redirectLink = "https://laurea.fi/en/"
+        const seconds = document.getElementById("seconds-left-to-redirect");
+        // setInterval() is a built-in JavaScript function that runs the given code repeatedly.
+        // It takes two arguments: a function to execute, and the delay between executions (in milliseconds).
+        // In this case, it updates the countdown every 1000 milliseconds (1 second).
+        const secondCountdown = setInterval(() => {
+            seconds.innerHTML = `If user agent includes "Mozilla" in <strong>${secondsLeft} seconds </strong> you will be re-directed to <a href="${redirectLink}">${redirectLink}</a>`;
+            secondsLeft--;
+            // When timer hits zero, check userAgent and redirect if needed
+            if (secondsLeft < 0) {
+                // clearInterval stops the repeating timer once the countdown is done.
+                // This ensures we don't keep updating the page or count into negative values.
+                clearInterval(secondCountdown);
+                if (navigator.userAgent.includes("Mozilla")) {
+                    location.href = redirectLink;
+                } else {
+                    seconds.innerHTML = "No redirect — you're not using a Mozilla-based browser.";
+                };
+            }
+        }, 1000) // Runs the anonymous function every 1000 milliseconds (1 second).
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation Dialog</title>
+</head>
+
+<body>
+    <h1>Student Status Check</h1>
+    <p id="result"></p>
+    <script>
+        function checkIfStudent() {
+            // confirm() shows a dialog box with OK and Cancel buttons.
+            // It returns true if OK is clicked, false if Cancel is clicked.
+            const isStudent = confirm("Click OK if you are a student, Cancel if not.");
+
+            // Alternative text to display depending on whether true or false gets stored in isStudent
+            const resultText = isStudent ? "\u{2705} You confirmed you are a student." : "\u{274C} You indicated you are not a student."; //Trying out compact conditional expression, for this case feels somewhat natural as almost flows as spoken language, but I often find them to be like little brain-twisters
+
+            // Display the result using innerHTML
+            document.getElementById("result").innerHTML = resultText;
+        }
+
+        checkIfStudent();
+    </script>
+
+</body>
+
+</html>
